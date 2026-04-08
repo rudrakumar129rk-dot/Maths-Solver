@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!-- saved from url=(0048)https://app.onecompiler.com/44jhfb8gw_44jqs252s/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Interactive Math Studio</title>
+    
+    <script src="./math.js.download"></script>
+    <script defer="" src="./mathlive"></script>
+    <script src="./chart.js.download"></script>
+
+    <style>
+        :root {
+            --primary: #007AFF;
+            --accent: #34C759;
+            --bg: #F2F2F7;
+            --card: #FFFFFF;
+        }
+
+        body {
+            font-family: -apple-system, system-ui, sans-serif;
+            background-color: var(--bg);
+            margin: 0; padding: 15px;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        .app-container {
+            width: 100%; max-width: 480px;
+            background: var(--card);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            box-sizing: border-box;
+        }
+
+        h1 { font-size: 1.4rem; text-align: center; margin-bottom: 20px; color: #1C1C1E; }
+
+        math-field {
+            width: 100%; font-size: 1.4rem; padding: 12px;
+            border-radius: 16px; border: 2px solid #E5E5EA;
+            background: #fff; margin-bottom: 15px;
+            transition: border-color 0.3s;
+        }
+
+        math-field:focus-within { border-color: var(--primary); }
+
+        .btn-row { display: flex; gap: 10px; margin-bottom: 20px; }
+
+        button {
+            flex: 1; height: 50px; border-radius: 14px; border: none;
+            font-weight: 600; font-size: 1rem; cursor: pointer;
+            transition: transform 0.1s, opacity 0.2s;
+        }
+
+        .solve-btn { background: var(--primary); color: white; }
+        .clear-btn { background: #E5E5EA; color: #3A3A3C; }
+        button:active { transform: scale(0.96); opacity: 0.9; }
+
+        #result-display {
+            background: #F8F9FA; border-radius: 16px; padding: 15px;
+            text-align: center; margin-bottom: 20px;
+        }
+
+        #output-val { font-size: 1.8rem; font-weight: bold; color: var(--primary); }
+
+        canvas { width: 100% !important; border-radius: 12px; margin-top: 10px; display: none; }
+
+        .history-section { border-top: 1px solid #EEE; margin-top: 10px; padding-top: 15px; }
+        .history-item { 
+            font-size: 0.85rem; color: #666; display: flex; 
+            justify-content: space-between; margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <h1>Math Studio</h1>
+    
+    <math-field id="math-input" virtual-keyboard-mode="onfocus" contenteditable="true" tabindex="0"><template shadowrootmode="open" shadowrootdelegatesfocus><span class=""><span contenteditable="true" role="textbox" aria-autocomplete="none" aria-multiline="false" part="keyboard-sink" class="ML__keyboard-sink" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" inputmode="none" tabindex="0" aria-label=" &#39;X&#39; squared minus 4" style="left: -1000px;"></span><span part="container" class="ML__container" style=""><span part="content" class="ML__content ML__focused"><span class="ML__latex" translate="no" aria-hidden="true"><span class="ML__strut" style="height:0.65em"></span><span class="ML__base" data-atom-id="l1w4s"><span data-atom-id="kzwr2"></span><span class="ML__cmr" data-atom-id="tidzv">0</span><span class="ML__caret"></span></span></span></span><div class="ML__toggles"><div part="virtual-keyboard-toggle" class="ML__virtual-keyboard-toggle" role="button" data-l10n-tooltip="tooltip.toggle virtual keyboard" data-tooltip="Toggle Virtual Keyboard"><svg xmlns="http://www.w3.org/2000/svg" style="width: 21px;" viewBox="0 0 576 512" role="img" aria-label="Toggle Virtual Keyboard"><path d="M528 64H48C21.49 64 0 85.49 0 112v288c0 26.51 21.49 48 48 48h480c26.51 0 48-21.49 48-48V112c0-26.51-21.49-48-48-48zm16 336c0 8.823-7.177 16-16 16H48c-8.823 0-16-7.177-16-16V112c0-8.823 7.177-16 16-16h480c8.823 0 16 7.177 16 16v288zM168 268v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm96 0v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm96 0v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm96 0v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm-336 80v-24c0-6.627-5.373-12-12-12H84c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm384 0v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zM120 188v-24c0-6.627-5.373-12-12-12H84c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm96 0v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm96 0v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm96 0v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm96 0v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm-96 152v-8c0-6.627-5.373-12-12-12H180c-6.627 0-12 5.373-12 12v8c0 6.627 5.373 12 12 12h216c6.627 0 12-5.373 12-12z"></path></svg></div><div part="menu-toggle" class="ML__menu-toggle" role="button" data-l10n-tooltip="tooltip.menu" data-tooltip="Menu"><svg xmlns="http://www.w3.org/2000/svg" style="height: 18px;" viewBox="0 0 448 512" role="img" aria-label="Menu"><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"></path></svg></div></div></span><span class="ML__sr-only"><span role="status" aria-live="assertive" aria-atomic="true"></span></span></span><slot style="display: none;"></slot></template>x^2 - 4</math-field>
+
+    <div class="btn-row">
+        <button class="clear-btn" onclick="clearAll()">Clear</button>
+        <button class="solve-btn" onclick="processMath()">Solve &amp; Graph</button>
+    </div>
+
+    <div id="result-display">
+        <div style="font-size: 0.7rem; color: #888; text-transform: uppercase;">Result</div>
+        <div id="output-val">Error</div>
+        <canvas id="mathChart"></canvas>
+    </div>
+
+    <div class="history-section">
+        <div style="font-weight: bold; font-size: 0.9rem; margin-bottom: 10px;">Recent Calculations</div>
+        <div id="history-list"></div>
+    </div>
+</div>
+
+<script>
+    let myChart = null;
+
+    function processMath() {
+        const mf = document.getElementById('math-input');
+        const output = document.getElementById('output-val');
+        const expr = mf.getValue('ascii-math');
+
+        // 1. Haptic Feedback (for mobile)
+        if (window.navigator.vibrate) window.navigator.vibrate(10);
+
+        try {
+            const result = math.evaluate(expr);
+            const formattedResult = math.format(result, { precision: 4 });
+            output.innerText = formattedResult;
+            
+            addToHistory(expr, formattedResult);
+
+            // 2. Interactive Graphing
+            if (expr.includes('x')) {
+                renderGraph(expr);
+            } else {
+                document.getElementById('mathChart').style.display = 'none';
+            }
+        } catch (err) {
+            output.innerText = "Error";
+            console.error(err);
+        }
+    }
+
+    function renderGraph(equation) {
+        const ctx = document.getElementById('mathChart');
+        ctx.style.display = 'block';
+
+        const xValues = math.range(-10, 10, 0.5).toArray();
+        const yValues = xValues.map(x => {
+            try { return math.evaluate(equation, { x }); } 
+            catch { return null; }
+        });
+
+        if (myChart) myChart.destroy();
+
+        myChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: xValues,
+                datasets: [{
+                    label: 'f(x)',
+                    data: yValues,
+                    borderColor: '#007AFF',
+                    tension: 0.4,
+                    fill: false,
+                    pointRadius: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: { x: { display: false }, y: { grid: { color: '#eee' } } },
+                plugins: { legend: { display: false } }
+            }
+        });
+    }
+
+    function addToHistory(q, a) {
+        const list = document.getElementById('history-list');
+        const item = document.createElement('div');
+        item.className = 'history-item';
+        item.innerHTML = `<span>${q}</span><strong>${a}</strong>`;
+        list.prepend(item);
+        if (list.children.length > 3) list.lastChild.remove();
+    }
+
+    function clearAll() {
+        document.getElementById('math-input').value = "";
+        document.getElementById('output-val').innerText = "0";
+        if (myChart) {
+            myChart.destroy();
+            document.getElementById('mathChart').style.display = 'none';
+        }
+    }
+</script>
+
+<script defer="" src="./v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;b6c6421bde3c48e5ac7f9b8dbecc7bd7&quot;,&quot;r&quot;:1,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+
+</body></html>
